@@ -12,7 +12,14 @@ export const App = () => {
             <GlobalStyles/>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<GoogleOAuthProvider clientId={googleClientId}> <LoginPage/> </GoogleOAuthProvider>}/>
+                    <Route
+                        path="/"
+                        element={
+                            <GoogleOAuthProvider clientId={googleClientId} locale="en">
+                                <LoginPage/>
+                            </GoogleOAuthProvider>
+                        }
+                    />
                     <Route path="/home" element={<HomePage/>}/>
                     <Route path="*" element={<Navigate to="/" replace/>}/>
                 </Routes>
